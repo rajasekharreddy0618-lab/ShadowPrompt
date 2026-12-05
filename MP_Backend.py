@@ -20,7 +20,13 @@ import re
 load_dotenv()
 
 
-url="postgresql+psycopg2://postgres://raju0618@localhost:5432/SP"
+url = os.getenv("DATABASE_URL", "postgresql+psycopg2://postgres:raju0618@localhost:5432/SP")
+
+# Neon provides "postgresql://..." — ensure SQLAlchemy uses the psycopg2 driver
+if url.startswith("postgres://"):
+    url = url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif url.startswith("postgresql://"):
+    url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
 engine=create_engine(url)
 sessionlocal=sessionmaker(autoflush=False,autocommit=False,bind=engine)
 
