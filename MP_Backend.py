@@ -8,6 +8,7 @@ from google import genai
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 import os
 import re 
 
@@ -90,6 +91,12 @@ if not GEMINI_API_KEY or not FERNET_KEY:
 
 cipher=Fernet(FERNET_KEY.encode("utf-8"))
 client=genai.Client(api_key=GEMINI_API_KEY)
+
+
+
+@app.get("/")
+async def serve_frontend():
+    return FileResponse("shadowprompt_prototype.html")
 
 
 # ===============================================================
