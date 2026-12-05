@@ -98,11 +98,11 @@ if not GEMINI_API_KEY or not FERNET_KEY:
 cipher=Fernet(FERNET_KEY.encode("utf-8"))
 client=genai.Client(api_key=GEMINI_API_KEY)
 
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @app.get("/")
 async def serve_frontend():
-    return FileResponse("shadowprompt_prototype.html")
+    return FileResponse(os.path.join(BASE_DIR, "shadowprompt_prototype.html"))
 
 
 # ===============================================================
