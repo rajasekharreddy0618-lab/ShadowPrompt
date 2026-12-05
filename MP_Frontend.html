@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShadowPrompt — 3-Column Cosmic Violet Glassmorphism Gateway</title>
+  <title>ShadowPrompt — Privacy-Preserving AI Gateway</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,10 +61,10 @@
       border-radius: inherit;
       padding: 1.5px;
       background: linear-gradient(135deg, rgba(238, 230, 255, 0.65) 0%, rgba(167, 139, 250, 0.34) 35%, rgba(139, 92, 246, 0.16) 70%, rgba(216, 180, 254, 0.40) 100%);
-     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
--webkit-mask-composite: xor;
-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-mask-composite: exclude;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
       pointer-events: none;
       z-index: 30;
     }
@@ -237,24 +237,18 @@ mask-composite: exclude;
     <aside id="left-sidebar" class="glass-sidebar fixed lg:static inset-y-0 left-0 z-40 w-[250px] shrink-0 border-r border-violet-200/15 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
 
       <div class="flex flex-col flex-1 min-h-0 space-y-5">
-        <!-- ===============================================================
-             START SHADOWPROMPT LOGO (Edit the <img src="..."> line below)
-             =============================================================== -->
- <<!-- START SHADOWPROMPT LOGO (Rounded Square / Squircle Glass) -->
-<div class="flex items-center gap-3 px-2 pt-1 pb-5">
-  <div class="w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-white/25 bg-white/5 shadow-[0_0_18px_rgba(139,92,246,0.45)]">
-    <img
-      src="/static/SP.png.png"
-      alt="ShadowPrompt Logo"
-      class="w-full h-full object-cover"
-    />
-  </div>
-  <span class="text-lg font-semibold tracking-tight text-white">ShadowPrompt</span>
-</div>
-<!-- END SHADOWPROMPT LOGO -->
-        <!-- ===============================================================
-             END SHADOWPROMPT LOGO
-             =============================================================== -->
+        <!-- START SHADOWPROMPT LOGO -->
+        <div class="flex items-center gap-3 px-2 pt-1 pb-2">
+          <div class="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-white/25 bg-white/5 shadow-[0_0_18px_rgba(139,92,246,0.45)]">
+            <img
+              src="/static/SP.png"
+              alt="ShadowPrompt Logo"
+              class="w-full h-full object-contain scale-150"
+            />
+          </div>
+          <span class="text-lg font-semibold tracking-tight text-white">ShadowPrompt</span>
+        </div>
+        <!-- END SHADOWPROMPT LOGO -->
 
         <!-- Glowing Lavender-Violet Home Pill Button -->
         <button onclick="goHome()" id="nav-home-btn"
@@ -265,7 +259,7 @@ mask-composite: exclude;
           <span>Home</span>
         </button>
 
-        <!-- Dynamic History Section (Starts empty, populates as you chat) -->
+        <!-- Dynamic History Section -->
         <div class="flex-1 flex flex-col min-h-0 pt-1">
           <div class="px-2 pb-2 flex items-center justify-between shrink-0">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-200/65">History</span>
@@ -324,8 +318,8 @@ mask-composite: exclude;
               class="w-full bg-transparent text-sm text-white placeholder-violet-200/45 focus:outline-none resize-none leading-relaxed"></textarea>
 
             <div class="flex items-center justify-end pt-2">
-              <button onclick="submitPrompt('hero')" title="Send Prompt"
-                class="w-9 h-9 rounded-full bg-gradient-to-b from-violet-400/95 via-violet-600/95 to-indigo-700 hover:from-violet-300 hover:to-indigo-600 text-white flex items-center justify-center border border-white/45 shadow-[0_0_24px_rgba(139,92,246,0.75),inset_0_1px_1px_rgba(255,255,255,0.7)] transition-all active:scale-95">
+              <button id="hero-submit-btn" onclick="submitPrompt('hero')" title="Send Prompt"
+                class="w-9 h-9 rounded-full bg-gradient-to-b from-violet-400/95 via-violet-600/95 to-indigo-700 hover:from-violet-300 hover:to-indigo-600 disabled:opacity-50 text-white flex items-center justify-center border border-white/45 shadow-[0_0_24px_rgba(139,92,246,0.75),inset_0_1px_1px_rgba(255,255,255,0.7)] transition-all active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5"/>
                 </svg>
@@ -346,8 +340,8 @@ mask-composite: exclude;
                 onkeydown="if((event.ctrlKey||event.metaKey || !event.shiftKey) && event.key==='Enter'){ event.preventDefault(); submitPrompt('docked'); }"
                 placeholder="Message ShadowPrompt..."
                 class="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-violet-200/45 focus:outline-none resize-none py-1 leading-relaxed"></textarea>
-              <button onclick="submitPrompt('docked')" title="Send Prompt"
-                class="w-9 h-9 rounded-full bg-gradient-to-b from-violet-400 to-indigo-600 hover:from-violet-300 hover:to-indigo-500 text-white flex items-center justify-center border border-white/45 shadow-[0_0_20px_rgba(139,92,246,0.65)] transition-all active:scale-95 shrink-0">
+              <button id="docked-submit-btn" onclick="submitPrompt('docked')" title="Send Prompt"
+                class="w-9 h-9 rounded-full bg-gradient-to-b from-violet-400 to-indigo-600 hover:from-violet-300 hover:to-indigo-500 disabled:opacity-50 text-white flex items-center justify-center border border-white/45 shadow-[0_0_20px_rgba(139,92,246,0.65)] transition-all active:scale-95 shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5"/>
                 </svg>
@@ -422,6 +416,7 @@ mask-composite: exclude;
     let activeSessionId = null;
     let currentThread = [];
     let currentPayloadPlain = '';
+    let isSubmitting = false;
 
     const NAME_STOPWORDS = new Set([
       'Dear Sir', 'Dear Madam', 'Hello Team', 'Good Morning', 'Good Evening',
@@ -438,7 +433,7 @@ mask-composite: exclude;
     };
 
     // =========================================================================
-    // HELPERS: ESCAPING & SIMULATED FERNET CIPHERTEXT
+    // HELPERS: ESCAPING & VAULT PREVIEW CIPHERTEXT
     // =========================================================================
     function escapeHtml(str) {
       return String(str)
@@ -452,7 +447,7 @@ mask-composite: exclude;
       return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    function makeFernetToken(seed) {
+    function makeFernetPreview(seed) {
       const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
       let hash = 0;
       for (let i = 0; i < seed.length; i++) {
@@ -468,14 +463,14 @@ mask-composite: exclude;
     }
 
     // =========================================================================
-    // INDIAN PII SCANNER (EMAIL, PHONE, AADHAAR, PAN, FULL NAME)
+    // LIVE CLIENT-SIDE PREVIEW SCANNER (MATCHES BACKEND REGEX PATTERNS)
     // =========================================================================
     function analyzePrompt(text) {
       const patterns = [
         { type: 'EMAIL', rx: /\b[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+\b/g },
         { type: 'PHONE', rx: /(?<!\d)(?:\+91[\-\s]?)?[6-9]\d{9}\b/g },
-        { type: 'AADHAAR', rx: /(?<!\d)[2-9]\d{3}[\s\-]?\d{4}[\s\-]?\d{4}(?!\d)/g },
-        { type: 'PAN', rx: /\b[A-Z]{3}[ABCFGHLJPTF][A-Z]\d{4}[A-Z]\b/g },
+        { type: 'AADHAAR', rx: /(?<!\d)\d{4}\s?\d{4}\s?\d{4}\b/g },
+        { type: 'PAN', rx: /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g },
         { type: 'NAME', rx: /\b(?:[A-Z]\.\s*)?[A-Z][a-z]{1,20}(?:\s+[A-Z][a-z]{1,20})+\b/g }
       ];
 
@@ -495,7 +490,6 @@ mask-composite: exclude;
         }
       });
 
-      // Sort by start index (longest span wins ties) and drop overlaps
       rawSpans.sort((a, b) => (a.start - b.start) || ((b.end - b.start) - (a.end - a.start)));
       const cleanSpans = [];
       let lastEnd = -1;
@@ -520,7 +514,7 @@ mask-composite: exclude;
             type: span.type,
             original: span.original,
             tag,
-            ciphertext: makeFernetToken(key)
+            ciphertext: makeFernetPreview(key)
           };
           valueToEntry.set(key, entry);
           entries.push(entry);
@@ -551,6 +545,13 @@ mask-composite: exclude;
         sanitizedRichHtml,
         entries
       };
+    }
+
+    function highlightServerSanitizedText(serverText) {
+      return escapeHtml(serverText).replace(/\[(EMAIL|PHONE|AADHAAR|PAN|NAME)_(\d+)\]/g, (full, type) => {
+        const badgeStyle = TAG_BADGE_STYLES[type] || TAG_BADGE_STYLES.NAME;
+        return `<span class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md border text-[11px] font-semibold ${badgeStyle}">${full}</span>`;
+      });
     }
 
     // =========================================================================
@@ -607,23 +608,30 @@ mask-composite: exclude;
         showToast('Nothing to copy yet');
         return;
       }
-      const ta = document.createElement('textarea');
-      ta.value = currentPayloadPlain;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Copied sanitized prompt');
+      navigator.clipboard.writeText(currentPayloadPlain).then(() => {
+        showToast('Copied sanitized prompt');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = currentPayloadPlain;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied sanitized prompt');
+      });
     }
 
     // =========================================================================
-    // MIDDLE COLUMN: PROMPT SUBMISSION & VAULT RE-HYDRATION
+    // MIDDLE COLUMN: LIVE FASTAPI + GEMINI SUBMISSION & VAULT RE-HYDRATION
     // =========================================================================
-    function submitPrompt(source) {
+    async function submitPrompt(source) {
+      if (isSubmitting) return;
+
       const inputEl = document.getElementById(source === 'hero' ? 'hero-prompt-input' : 'docked-prompt-input');
       const rawText = inputEl.value.trim();
       if (!rawText) return;
 
+      isSubmitting = true;
       inputEl.value = '';
 
       document.getElementById('hero-state').classList.add('hidden');
@@ -649,44 +657,60 @@ mask-composite: exclude;
         id: Date.now(),
         rawText,
         scan,
-        responseHtml: null
+        responseHtml: null,
+        isError: false
       };
       currentThread.push(msgItem);
 
       const sess = sessionHistory.find(s => s.id === activeSessionId);
-      if (sess) sess.messages.push({ rawText });
+      if (sess) sess.messages.push(msgItem);
 
       renderHistoryList();
       renderChatThread();
 
-      setTimeout(() => {
-        const llmReplyWithTags = buildSimulatedLLMReply(scan, rawText);
-        msgItem.responseHtml = hydrateReplyWithOriginalValues(llmReplyWithTags, scan.entries);
+      try {
+        const res = await fetch('/SanitizedData', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ prompt: rawText })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail || `Server responded with status ${res.status}`);
+        }
+
+        // Sync right panel with exact sanitized text returned by MP_Backend.py
+        const serverSanitized = (data["--- 2. SENT TO GOOGLE (SANITIZED) ---"] || "").trim();
+        if (serverSanitized) {
+          scan.sanitizedPlain = serverSanitized;
+          scan.sanitizedRichHtml = highlightServerSanitizedText(serverSanitized);
+          renderRightPanelProtected(scan);
+        }
+
+        // Render real Gemini output with restored PII tokens highlighted
+        const restoredText = (data["--- 4. FINAL RESTORED RESPONSE ---"] || "").trim();
+        if (!restoredText) {
+          throw new Error("Backend returned an empty response.");
+        }
+
+        msgItem.responseHtml = hydrateReplyWithOriginalValues(restoredText, scan.entries);
+      } catch (err) {
+        msgItem.isError = true;
+        msgItem.responseHtml = `<span class="text-rose-300 font-mono text-xs">Error: ${escapeHtml(err.message)}</span>`;
+        showToast('Request failed — check error details');
+      } finally {
+        isSubmitting = false;
         renderChatThread();
-      }, 420);
-    }
-
-    function buildSimulatedLLMReply(scan, rawText) {
-      const name = scan.entries.find(e => e.type === 'NAME');
-      const aadhaar = scan.entries.find(e => e.type === 'AADHAAR');
-      const pan = scan.entries.find(e => e.type === 'PAN');
-      const email = scan.entries.find(e => e.type === 'EMAIL');
-      const phone = scan.entries.find(e => e.type === 'PHONE');
-
-      if (aadhaar || pan) {
-        return `KYC & Compliance Summary:\n\nDear ${name ? name.tag : 'Applicant'},\nYour identity details (Aadhaar: ${aadhaar ? aadhaar.tag : 'Not provided'}, PAN: ${pan ? pan.tag : 'Not provided'}) have been verified securely. A confirmation notice will be sent to ${email ? email.tag : 'your registered email'}${phone ? ` and SMS to ${phone.tag}` : ''}.`;
       }
-      if (scan.entries.length > 0) {
-        const primary = name || email || phone || scan.entries[0];
-        return `Processed via ShadowPrompt:\n\nRecord acknowledged for ${primary.tag}${email && primary !== email ? ` (${email.tag})` : ''}${phone && primary !== phone ? ` at ${phone.tag}` : ''}. All sensitive fields were masked before inference and restored locally from your encrypted vault.`;
-      }
-      return `Processed cleanly: "${rawText.slice(0, 80)}${rawText.length > 80 ? '...' : ''}"\n\nNo sensitive Indian PII entities were detected in this prompt.`;
     }
 
     function hydrateReplyWithOriginalValues(replyText, entries) {
       let html = escapeHtml(replyText).replace(/\n/g, '<br>');
       entries.forEach(entry => {
-        const rx = new RegExp(escapeRegex(escapeHtml(entry.tag)), 'g');
+        const rx = new RegExp(escapeRegex(escapeHtml(entry.original)), 'g');
         const tokenHtml = `<span tabindex="0" onclick="this.classList.toggle('show-tip')" class="restored-token">${escapeHtml(entry.original)}<span class="token-tip">Restored from Vault: ${escapeHtml(entry.tag)}</span></span>`;
         html = html.replace(rx, tokenHtml);
       });
@@ -708,10 +732,10 @@ mask-composite: exclude;
             <div class="max-w-[92%] glass-card rounded-2xl rounded-tl-sm px-4 py-3.5 text-xs sm:text-sm text-violet-50 leading-relaxed">
               ${msg.responseHtml
                 ? msg.responseHtml
-                : `<span class="text-violet-200 text-xs font-mono animate-pulse">Processing request...</span>`}
+                : `<span class="text-violet-200 text-xs font-mono animate-pulse">Encrypting PII &amp; querying Gemini...</span>`}
             </div>
 
-            ${msg.responseHtml ? `
+            ${msg.responseHtml && !msg.isError ? `
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-violet-500/20 border border-violet-300/30 text-violet-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 Restored from Vault (${msg.scan.entries.length} token${msg.scan.entries.length === 1 ? '' : 's'})
@@ -761,7 +785,7 @@ mask-composite: exclude;
       listEl.innerHTML = sessionHistory.map(sess => {
         const isActive = sess.id === activeSessionId;
         const firstMsg = sess.messages[0];
-        const count = firstMsg ? analyzePrompt(firstMsg.rawText).entries.length : 0;
+        const count = firstMsg && firstMsg.scan ? firstMsg.scan.entries.length : 0;
 
         return `
           <button onclick="loadHistorySession('${sess.id}')"
@@ -793,16 +817,7 @@ mask-composite: exclude;
       threadEl.classList.remove('hidden');
       threadEl.classList.add('flex');
 
-      currentThread = sess.messages.map((m, idx) => {
-        const scan = analyzePrompt(m.rawText);
-        const replyWithTags = buildSimulatedLLMReply(scan, m.rawText);
-        return {
-          id: Date.now() + idx,
-          rawText: m.rawText,
-          scan,
-          responseHtml: hydrateReplyWithOriginalValues(replyWithTags, scan.entries)
-        };
-      });
+      currentThread = sess.messages;
 
       const lastMsg = currentThread[currentThread.length - 1];
       if (lastMsg && lastMsg.scan) {
