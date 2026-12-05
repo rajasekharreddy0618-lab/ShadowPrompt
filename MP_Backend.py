@@ -16,19 +16,30 @@ import re
 # ====================================================
 #  1. Database and Environment Setup
 # ====================================================
+
+# Load environment variables from .env file
 load_dotenv()
 
+# Get database URL from environment, fallback to local PostgreSQL
 url = os.getenv("DATABASE_URL", "postgresql+psycopg2://postgres:raju0618@localhost:5432/SP")
+
+# Remove extra spaces or quotes from URL
 url = url.strip().strip("'\"")
+
+# Ensure SQLAlchemy uses the psycopg2 driver for PostgreSQL
 if url.startswith("postgres://"):
     url = url.replace("postgres://", "postgresql+psycopg2://", 1)
 elif url.startswith("postgresql://"):
     url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
+# Create database engine with pool_pre_ping to prevent dropped cloud connections
 engine = create_engine(url, pool_pre_ping=True)
+
+# Create session factory and base class for models
 sessionlocal = sessionmaker(autoflush=False, autocommit=False, bind=engine)
 Base = declarative_base()
 
+# Define database table for storing encrypted PII tokens
 class details_model(Base):
     __tablename__ = "Credentials"
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
@@ -37,8 +48,10 @@ class details_model(Base):
     secret_type = Column(String)
     session_id = Column(String, index=True)
 
+# Create tables in the database if they do not exist yet
 Base.metadata.create_all(bind=engine)
 
+# Dependency to open and safely close a database session per request
 def get_db():
     db = sessionlocal()
     try:
@@ -46,8 +59,10 @@ def get_db():
     finally:
         db.close()
 
+# Initialize FastAPI application
 app = FastAPI(title="ShadowPrompt")
 
+# Enable CORS so the frontend can communicate with the backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -57,37 +72,51 @@ app.add_middleware(
 )
 
 # ====================================================
-#  2. Regex Patterns (DPDPA Indian PII) & Schemas
+#  2. Regex Pattern and Pydantic Validation Schemas
 # ====================================================
+
+# Regex pattern to detect Email, Indian Phone, PAN, Aadhaar, and Names
 combined_pattern = re.compile(
     r"(?P<EMAIL>[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)|"
     r"(?P<PHONE>(?:\+91[\-\s]?)?[6-9]\d{9}\b)|"
     r"(?P<PAN>\b[A-Z]{5}[0-9]{4}[A-Z]\b)|"
     r"(?P<AADHAAR>\b\d{4}\s?\d{4}\s?\d{4}\b)|"
-    r"(?P<NAME>\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b)"
+    r"(?P<NAME>(?:(?<=name is )|(?<=I am )|(?<=I'm ))[A-Za-z]+(?:\s+[A-Za-z]+)?|\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b)"
 )
 
+# Request schema for incoming user prompts
 class prompt(BaseModel):
     prompt: str = Field(max_length=2000)
 
+# Request schema for manual text restoration
 class RestoreRequest(BaseModel):
     text: str = Field(max_length=4000)
 
 # ====================================================
-#  3. Security Credentials & Gemini Client Setup
+#  3. Security Credentials and Gemini Client Setup
 # ====================================================
+
+# Load encryption key and Gemini API key from environment
 FERNET_KEY = os.getenv("FERNET_KEY")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
+# Stop startup if required security keys are missing
 if not GEMINI_API_KEY or not FERNET_KEY:
-    raise ValueError("CRITICAL: Missing GEMINI_API_KEY or FERNET_KEY in Environment")
+    raise ValueError(
+        "CRITICAL: Missing GEMINI_API_KEY or FERNET_KEY in Environment"
+    )
 
+# Initialize Fernet encryption cipher and Google Gemini client
 cipher = Fernet(FERNET_KEY.encode("utf-8"))
 client = genai.Client(api_key=GEMINI_API_KEY)
 
+# Resolve base directory path for serving static assets and HTML
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Mount the static folder for images (like SP.png)
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 
+# Serve the frontend HTML page at the root URL
 @app.get("/")
 async def serve_frontend():
     return FileResponse(os.path.join(BASE_DIR, "MP_Frontend.html"))
@@ -102,45 +131,55 @@ def details(
     response: Response,
     db: Session = Depends(get_db),
 ):
+    # Get existing session cookie or generate a new session ID
     session_id = request.cookies.get("session_id")
     if not session_id:
         session_id = str(uuid4())
         response.set_cookie(key="session_id", value=session_id)
 
+    # Track counts of each PII type found in the prompt
     count = {"EMAIL": 0, "PHONE": 0, "PAN": 0, "AADHAAR": 0, "NAME": 0}
     found_secrets = []
 
+    # Callback function to replace each matched secret with a placeholder tag
     def replace_secrets(match):
         secret_type = match.lastgroup
         secret_value = match.group()
         count[secret_type] += 1
         tag = f"[{secret_type}_{count[secret_type]}]"
 
-        encrypted_string = cipher.encrypt(secret_value.encode("utf-8")).decode("utf-8")
+        # Encrypt the original PII value using Fernet
+        encrypted_bytes = cipher.encrypt(secret_value.encode("utf-8"))
+        encrypted_string = encrypted_bytes.decode("utf-8")
+
+        # Store tag and encrypted value in memory for DB saving and restoration
         found_secrets.append({
             "tag": tag,
             "orginal_value": encrypted_string,
             "secret_type": secret_type,
         })
+
         return tag
 
     try:
-        # 1. Sanitize prompt
+        # Step 1: Replace sensitive values in the prompt with tags
         sanitized_prompt = combined_pattern.sub(replace_secrets, data.prompt)
 
-        # 2. Save encrypted mappings to Neon PostgreSQL
+        # Step 2: Save encrypted PII mappings into PostgreSQL
         for items in found_secrets:
-            db.add(details_model(
+            new_user = details_model(
                 tag=items["tag"],
                 orginal_value=items["orginal_value"],
                 secret_type=items["secret_type"],
                 session_id=session_id,
-            ))
+            )
+            db.add(new_user)
+
         db.commit()
 
-        # 3. Forward sanitized prompt to Gemini 2.5 Flash
+        # Step 3: Send only the sanitized prompt to Gemini 3.5 Flash-Lite
         ai_response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=sanitized_prompt,
             config=types.GenerateContentConfig(
                 system_instruction=(
@@ -153,12 +192,14 @@ def details(
         )
         raw_ai_text = ai_response.text
 
-        # 4. Restore original values locally from vault
+        # Step 4: Decrypt stored values and restore them into the AI response
         restored_ai_text = raw_ai_text
         for item in found_secrets:
-            original_value = cipher.decrypt(item["orginal_value"].encode("utf-8")).decode("utf-8")
-            restored_ai_text = restored_ai_text.replace(item["tag"], original_value)
+            decrypted_bytes = cipher.decrypt(item["orginal_value"].encode("utf-8"))
+            orginal_value = decrypted_bytes.decode("utf-8")
+            restored_ai_text = restored_ai_text.replace(item["tag"], orginal_value)
 
+        # Return all four stages to the frontend
         return {
             "--- 1. ORIGINAL PROMPT ---": f"\n{data.prompt}\n",
             "--- 2. SENT TO GOOGLE (SANITIZED) ---": f"\n{sanitized_prompt}\n",
@@ -167,5 +208,8 @@ def details(
         }
 
     except Exception as e:
+        # Roll back database changes if any error occurs
         db.rollback()
-        raise HTTPException(status_code=500, detail=f"Proxy processing error: {str(e)}")
+        raise HTTPException(
+            status_code=500, detail=f"Proxy processing error:{str(e)}"
+        )
