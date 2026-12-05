@@ -99,10 +99,10 @@ cipher=Fernet(FERNET_KEY.encode("utf-8"))
 client=genai.Client(api_key=GEMINI_API_KEY)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 @app.get("/")
 async def serve_frontend():
-    return FileResponse(os.path.join(BASE_DIR, "shadowprompt_prototype.html"))
+    return FileResponse(os.path.join(BASE_DIR, "MP_Frontend.html"))
 
 
 # ===============================================================
