@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShadowPrompt — 3-Column Cosmic Violet Glassmorphism Gateway</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Deep Obsidian-Violet Base (#070512) with Vibrant Layered Ambient Light Orbs */
+    body {
+      background-color: #070512;
+      background-image:
+        radial-gradient(ellipse 52% 42% at 12% 4%, rgba(167, 139, 250, 0.44) 0%, rgba(109, 40, 217, 0.16) 45%, transparent 72%),
+        radial-gradient(ellipse 46% 36% at 50% 22%, rgba(139, 92, 246, 0.34) 0%, rgba(79, 70, 229, 0.12) 50%, transparent 75%),
+        radial-gradient(ellipse 48% 42% at 88% 14%, rgba(99, 102, 241, 0.40) 0%, rgba(139, 92, 246, 0.15) 48%, transparent 74%),
+        radial-gradient(ellipse 50% 45% at 10% 94%, rgba(192, 38, 211, 0.28) 0%, rgba(109, 40, 217, 0.12) 48%, transparent 72%),
+        radial-gradient(ellipse 58% 45% at 80% 96%, rgba(124, 58, 237, 0.34) 0%, transparent 70%),
+        linear-gradient(180deg, #090618 0%, #060410 100%);
+      background-attachment: fixed;
+      color: #f5f3ff;
+      overflow-x: hidden;
+    }
+
+    /* Outer Rounded Cosmic Glass Shell with Gradient Specular Border & Inner Top Highlight */
+    .cosmic-shell {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 36%, transparent 65%),
+        linear-gradient(155deg, rgba(30, 22, 64, 0.56) 0%, rgba(12, 9, 28, 0.78) 100%);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid rgba(220, 210, 255, 0.28);
+      box-shadow:
+        0 32px 80px -12px rgba(0, 0, 0, 0.92),
+        0 0 65px -10px rgba(139, 92, 246, 0.38),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.48),
+        inset 1px 0 1px 0 rgba(233, 213, 255, 0.24);
+    }
+
+    /* Crisp Diagonal Rim-Light Gradient Border Overlay */
+    .cosmic-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(238, 230, 255, 0.65) 0%, rgba(167, 139, 250, 0.34) 35%, rgba(139, 92, 246, 0.16) 70%, rgba(216, 180, 254, 0.40) 100%);
+     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+mask-composite: exclude;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Ultra-Frosted Sidebars with Specular Inner Rim */
+    .glass-sidebar {
+      background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 42%, transparent 100%),
+        linear-gradient(180deg, rgba(34, 25, 72, 0.50) 0%, rgba(14, 10, 32, 0.70) 100%);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.30);
+    }
+
+    /* High-Gloss Translucent Glass Cards with Diagonal Reflection Sheen */
+    .glass-card {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(139, 92, 246, 0.05) 100%),
+        linear-gradient(160deg, rgba(38, 28, 78, 0.48) 0%, rgba(15, 11, 34, 0.66) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(216, 204, 255, 0.25);
+      box-shadow:
+        0 12px 32px -6px rgba(0, 0, 0, 0.64),
+        0 0 22px -6px rgba(139, 92, 246, 0.24),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
+        inset 0 -1px 0 0 rgba(139, 92, 246, 0.18);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card-hover:hover {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(167, 139, 250, 0.12) 100%),
+        linear-gradient(160deg, rgba(56, 42, 112, 0.58) 0%, rgba(22, 16, 48, 0.74) 100%);
+      border-color: rgba(233, 213, 255, 0.50);
+      box-shadow:
+        0 16px 38px -6px rgba(109, 40, 217, 0.44),
+        0 0 28px -4px rgba(167, 139, 250, 0.34),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.56);
+      transform: translateY(-2px);
+    }
+
+    /* Prompt Composer Box with Glowing Purple-White Top Horizon Flare */
+    .prompt-glass-box {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(139, 92, 246, 0.06) 100%),
+        linear-gradient(180deg, rgba(44, 33, 88, 0.54) 0%, rgba(16, 12, 36, 0.74) 100%);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(221, 214, 254, 0.34);
+      box-shadow:
+        0 22px 48px -10px rgba(0, 0, 0, 0.74),
+        0 0 38px -6px rgba(139, 92, 246, 0.38),
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.54),
+        inset 0 -1px 0 0 rgba(139, 92, 246, 0.22);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Luminous Horizon Flare Along Top Border of Prompt Box */
+    .prompt-glass-box::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(196, 181, 253, 0.75) 25%, #ffffff 50%, rgba(196, 181, 253, 0.75) 75%, transparent 100%);
+      box-shadow: 0 0 18px 2px rgba(196, 181, 253, 0.85), 0 0 34px 4px rgba(139, 92, 246, 0.65);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    .prompt-glass-box:focus-within {
+      border-color: rgba(243, 232, 255, 0.62);
+      box-shadow:
+        0 24px 54px -10px rgba(0, 0, 0, 0.82),
+        0 0 46px -4px rgba(167, 139, 250, 0.54),
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.70);
+    }
+
+    /* Glowing Lavender-Violet Home Pill */
+    .nav-pill-active {
+      background:
+        radial-gradient(ellipse 85% 90% at 30% 20%, rgba(216, 180, 254, 0.46) 0%, rgba(139, 92, 246, 0.34) 55%, rgba(99, 102, 241, 0.22) 100%);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid rgba(233, 213, 255, 0.54);
+      box-shadow:
+        0 6px 24px -2px rgba(139, 92, 246, 0.55),
+        0 0 16px -2px rgba(196, 181, 253, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.56);
+      color: #ffffff;
+    }
+
+    /* Restored Value Highlight & Tooltip */
+    .restored-token {
+      position: relative;
+      display: inline;
+      background: rgba(139, 92, 246, 0.26);
+      border-bottom: 1.5px dotted #e9d5ff;
+      color: #f5f3ff;
+      padding: 1px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .restored-token:hover,
+    .restored-token:focus {
+      background: rgba(167, 139, 250, 0.38);
+      border-bottom-color: #ffffff;
+      outline: none;
+    }
+    .restored-token .token-tip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #14102b;
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      color: #f5f3ff;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
+      z-index: 60;
+      pointer-events: none;
+      transition: all 0.15s ease;
+    }
+    .restored-token:hover .token-tip,
+    .restored-token:focus .token-tip,
+    .restored-token.show-tip .token-tip {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(196, 181, 253, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(196, 181, 253, 0.45); }
+  </style>
+</head>
+<body class="min-h-screen p-2 sm:p-4 lg:p-5 flex items-center justify-center font-sans antialiased selection:bg-violet-500/35 selection:text-violet-100">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobile-backdrop" onclick="closeMobileDrawers()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+  <!-- ==================== OUTER COSMIC GLASS SHELL (3-COLUMN LAYOUT) ==================== -->
+  <div class="cosmic-shell w-full max-w-[1560px] min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-2.5rem)] lg:h-[calc(100vh-2.5rem)] rounded-[28px] flex overflow-hidden relative">
+
+    <!-- Internal Ambient Light Orbs Behind Glass Panels -->
+    <div class="pointer-events-none absolute -top-24 left-10 w-80 h-80 rounded-full bg-violet-500/25 blur-[90px]"></div>
+    <div class="pointer-events-none absolute top-28 left-1/2 -translate-x-1/2 w-[480px] h-64 rounded-full bg-indigo-500/20 blur-[100px]"></div>
+    <div class="pointer-events-none absolute -top-12 right-12 w-80 h-80 rounded-full bg-purple-500/25 blur-[90px]"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-72 rounded-full bg-fuchsia-600/15 blur-[100px]"></div>
+
+    <!-- =========================================================================
+         COLUMN 1 (LEFT: 250px): BRAND + HOME + HISTORY
+         ========================================================================= -->
+    <aside id="left-sidebar" class="glass-sidebar fixed lg:static inset-y-0 left-0 z-40 w-[250px] shrink-0 border-r border-violet-200/15 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+
+      <div class="flex flex-col flex-1 min-h-0 space-y-5">
+        <!-- ===============================================================
+             START SHADOWPROMPT LOGO (Edit the <img src="..."> line below)
+             =============================================================== -->
+ <<!-- START SHADOWPROMPT LOGO (Rounded Square / Squircle Glass) -->
+<div class="flex items-center gap-3 px-2 pt-1 pb-5">
+  <div class="w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-white/25 bg-white/5 shadow-[0_0_18px_rgba(139,92,246,0.45)]">
+    <img
+      src="/static/SP.png.png"
+      alt="ShadowPrompt Logo"
+      class="w-full h-full object-cover"
+    />
+  </div>
+  <span class="text-lg font-semibold tracking-tight text-white">ShadowPrompt</span>
+</div>
+<!-- END SHADOWPROMPT LOGO -->
+        <!-- ===============================================================
+             END SHADOWPROMPT LOGO
+             =============================================================== -->
+
+        <!-- Glowing Lavender-Violet Home Pill Button -->
+        <button onclick="goHome()" id="nav-home-btn"
+          class="nav-pill-active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-semibold transition-all shrink-0">
+          <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <!-- Dynamic History Section (Starts empty, populates as you chat) -->
+        <div class="flex-1 flex flex-col min-h-0 pt-1">
+          <div class="px-2 pb-2 flex items-center justify-between shrink-0">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-200/65">History</span>
+          </div>
+          <div id="history-list" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Bottom + New Chat Button -->
+      <div class="pt-3 shrink-0 border-t border-violet-200/10">
+        <button onclick="goHome()"
+          class="w-full py-2.5 px-4 rounded-full text-xs font-semibold text-white bg-white/[0.08] hover:bg-violet-500/30 backdrop-blur-xl border border-violet-200/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] flex items-center justify-center gap-2 transition-all">
+          <span>+ New Chat</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =========================================================================
+         COLUMN 2 (MIDDLE: FLEX-1): PROMPT INPUT & RESTORED CHAT
+         ========================================================================= -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+
+      <!-- Mobile Header Bar (Hidden on Desktop) -->
+      <header class="lg:hidden px-4 pt-4 pb-2 flex items-center justify-between gap-3 shrink-0">
+        <button onclick="openLeftSidebar()" class="p-2 rounded-xl bg-white/[0.08] border border-violet-200/25 text-violet-100" aria-label="Open Navigation">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <span class="text-sm font-bold text-white tracking-tight">ShadowPrompt</span>
+        <button onclick="openRightSidebar()" class="xl:hidden px-3 py-1.5 rounded-full text-xs font-semibold bg-violet-500/30 border border-violet-200/40 text-white">
+          Inspector
+        </button>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="flex-1 flex flex-col justify-between px-4 sm:px-8 pb-6 pt-4 overflow-y-auto">
+
+        <!-- INITIAL HERO STATE -->
+        <div id="hero-state" class="my-auto max-w-2xl w-full mx-auto flex flex-col items-center text-center space-y-6 py-4">
+          <div class="space-y-2">
+            <h1 class="text-2xl sm:text-[32px] font-semibold tracking-tight text-white leading-snug drop-shadow-[0_2px_20px_rgba(139,92,246,0.4)]">
+              What can I help with today?
+            </h1>
+            <p class="text-xs sm:text-sm text-violet-200/70">
+              Your prompt is sanitized &amp; encrypted locally before reaching the AI model.
+            </p>
+          </div>
+
+          <!-- Single Glossy Glass Prompt Input Box with Luminous Top Horizon Flare -->
+          <div class="prompt-glass-box w-full rounded-[22px] p-4 text-left flex flex-col justify-between min-h-[144px]">
+            <textarea id="hero-prompt-input" rows="4"
+              oninput="handleLiveInput(this.value)"
+              onkeydown="if((event.ctrlKey||event.metaKey || !event.shiftKey) && event.key==='Enter'){ event.preventDefault(); submitPrompt('hero'); }"
+              placeholder="Message ShadowPrompt..."
+              class="w-full bg-transparent text-sm text-white placeholder-violet-200/45 focus:outline-none resize-none leading-relaxed"></textarea>
+
+            <div class="flex items-center justify-end pt-2">
+              <button onclick="submitPrompt('hero')" title="Send Prompt"
+                class="w-9 h-9 rounded-full bg-gradient-to-b from-violet-400/95 via-violet-600/95 to-indigo-700 hover:from-violet-300 hover:to-indigo-600 text-white flex items-center justify-center border border-white/45 shadow-[0_0_24px_rgba(139,92,246,0.75),inset_0_1px_1px_rgba(255,255,255,0.7)] transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVE CHAT & RESTORED RESPONSE THREAD -->
+        <div id="chat-thread-state" class="hidden flex-1 flex flex-col max-w-2xl w-full mx-auto overflow-hidden">
+          <div id="chat-messages-feed" class="flex-1 overflow-y-auto py-3 space-y-5 pr-1"></div>
+
+          <!-- Docked Clean Prompt Box at Bottom -->
+          <div class="pt-3 shrink-0">
+            <div class="prompt-glass-box rounded-[20px] p-3.5 flex items-end gap-3">
+              <textarea id="docked-prompt-input" rows="2"
+                oninput="handleLiveInput(this.value)"
+                onkeydown="if((event.ctrlKey||event.metaKey || !event.shiftKey) && event.key==='Enter'){ event.preventDefault(); submitPrompt('docked'); }"
+                placeholder="Message ShadowPrompt..."
+                class="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-violet-200/45 focus:outline-none resize-none py-1 leading-relaxed"></textarea>
+              <button onclick="submitPrompt('docked')" title="Send Prompt"
+                class="w-9 h-9 rounded-full bg-gradient-to-b from-violet-400 to-indigo-600 hover:from-violet-300 hover:to-indigo-500 text-white flex items-center justify-center border border-white/45 shadow-[0_0_20px_rgba(139,92,246,0.65)] transition-all active:scale-95 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- =========================================================================
+         COLUMN 3 (RIGHT: 375px): LIVE SANITIZED PROMPT & ENCRYPTED VAULT
+         ========================================================================= -->
+    <aside id="right-sidebar" class="glass-sidebar fixed xl:static inset-y-0 right-0 z-40 w-[345px] sm:w-[375px] shrink-0 border-l border-violet-200/15 p-4 flex flex-col gap-4 overflow-y-auto transform translate-x-full xl:translate-x-0 transition-transform duration-300">
+
+      <!-- Top Card: Live Sanitized Prompt -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col min-h-[250px] max-h-[48%] shrink-0">
+        <div class="flex items-center justify-between border-b border-violet-200/15 pb-3 mb-3 shrink-0">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-lg bg-violet-500/30 border border-white/35 flex items-center justify-center shadow-[0_0_12px_rgba(139,92,246,0.5)]">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </div>
+            <h2 class="text-sm font-bold text-white tracking-tight">Sanitized Prompt</h2>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="copySanitizedPrompt()"
+              class="px-3 py-1 rounded-full text-[11px] font-medium bg-white/[0.08] hover:bg-violet-500/30 border border-violet-200/25 text-violet-100 flex items-center gap-1.5 transition-all">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+            <button onclick="closeMobileDrawers()" class="xl:hidden p-1 rounded-lg text-violet-200/70 hover:text-white" aria-label="Close Inspector">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="sanitized-payload-display" class="font-mono text-xs leading-relaxed text-violet-50 whitespace-pre-wrap break-words flex-1 overflow-y-auto pr-1">
+          <span class="text-violet-200/45 font-sans italic">Type a prompt to preview sanitized output...</span>
+        </div>
+      </div>
+
+      <!-- Bottom Card: Encrypted Vault -->
+      <div class="glass-card rounded-2xl p-4 flex-1 flex flex-col min-h-[200px] overflow-hidden">
+        <div class="flex items-center justify-between border-b border-violet-200/15 pb-3 mb-3 shrink-0">
+          <h3 class="text-sm font-bold text-white tracking-tight">Encrypted Vault</h3>
+          <span id="vault-count-pill" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-violet-500/25 text-violet-100 border border-violet-300/30">0 keys</span>
+        </div>
+
+        <div id="vault-mappings-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5">
+          <p class="text-[11px] text-violet-200/45 text-center py-8">
+            No encrypted mappings
+          </p>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & BADGE STYLE CONFIGURATION
+    // =========================================================================
+    let sessionHistory = [];
+    let activeSessionId = null;
+    let currentThread = [];
+    let currentPayloadPlain = '';
+
+    const NAME_STOPWORDS = new Set([
+      'Dear Sir', 'Dear Madam', 'Hello Team', 'Good Morning', 'Good Evening',
+      'Best Regards', 'Thank You', 'Please Find', 'Supreme Court', 'Reserve Bank',
+      'ShadowPrompt', 'Sanitized Prompt', 'Encrypted Vault'
+    ]);
+
+    const TAG_BADGE_STYLES = {
+      EMAIL: 'bg-cyan-500/20 border-cyan-300/45 text-cyan-200',
+      PHONE: 'bg-emerald-500/20 border-emerald-300/45 text-emerald-200',
+      AADHAAR: 'bg-amber-500/20 border-amber-300/45 text-amber-200',
+      PAN: 'bg-fuchsia-500/20 border-fuchsia-300/45 text-fuchsia-200',
+      NAME: 'bg-violet-500/25 border-violet-300/45 text-violet-100'
+    };
+
+    // =========================================================================
+    // HELPERS: ESCAPING & SIMULATED FERNET CIPHERTEXT
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function makeFernetToken(seed) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+      let hash = 0;
+      for (let i = 0; i < seed.length; i++) {
+        hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+        hash |= 0;
+      }
+      let out = 'gAAAAABn';
+      for (let i = 0; i < 40; i++) {
+        const idx = Math.abs((hash + i * 31) * 17) % chars.length;
+        out += chars[idx];
+      }
+      return out + '==';
+    }
+
+    // =========================================================================
+    // INDIAN PII SCANNER (EMAIL, PHONE, AADHAAR, PAN, FULL NAME)
+    // =========================================================================
+    function analyzePrompt(text) {
+      const patterns = [
+        { type: 'EMAIL', rx: /\b[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+\b/g },
+        { type: 'PHONE', rx: /(?<!\d)(?:\+91[\-\s]?)?[6-9]\d{9}\b/g },
+        { type: 'AADHAAR', rx: /(?<!\d)[2-9]\d{3}[\s\-]?\d{4}[\s\-]?\d{4}(?!\d)/g },
+        { type: 'PAN', rx: /\b[A-Z]{3}[ABCFGHLJPTF][A-Z]\d{4}[A-Z]\b/g },
+        { type: 'NAME', rx: /\b(?:[A-Z]\.\s*)?[A-Z][a-z]{1,20}(?:\s+[A-Z][a-z]{1,20})+\b/g }
+      ];
+
+      const rawSpans = [];
+      patterns.forEach(({ type, rx }) => {
+        rx.lastIndex = 0;
+        let match;
+        while ((match = rx.exec(text)) !== null) {
+          const val = match[0].trim();
+          if (type === 'NAME' && NAME_STOPWORDS.has(val)) continue;
+          rawSpans.push({
+            start: match.index,
+            end: match.index + match[0].length,
+            type,
+            original: val
+          });
+        }
+      });
+
+      // Sort by start index (longest span wins ties) and drop overlaps
+      rawSpans.sort((a, b) => (a.start - b.start) || ((b.end - b.start) - (a.end - a.start)));
+      const cleanSpans = [];
+      let lastEnd = -1;
+      for (const span of rawSpans) {
+        if (span.start >= lastEnd) {
+          cleanSpans.push(span);
+          lastEnd = span.end;
+        }
+      }
+
+      const counters = {};
+      const valueToEntry = new Map();
+      const entries = [];
+
+      cleanSpans.forEach(span => {
+        const key = `${span.type}::${span.original}`;
+        let entry = valueToEntry.get(key);
+        if (!entry) {
+          counters[span.type] = (counters[span.type] || 0) + 1;
+          const tag = `[${span.type}_${counters[span.type]}]`;
+          entry = {
+            type: span.type,
+            original: span.original,
+            tag,
+            ciphertext: makeFernetToken(key)
+          };
+          valueToEntry.set(key, entry);
+          entries.push(entry);
+        }
+        span.entry = entry;
+      });
+
+      let sanitizedPlain = '';
+      let sanitizedRichHtml = '';
+      let cursor = 0;
+
+      cleanSpans.forEach(span => {
+        const between = text.slice(cursor, span.start);
+        sanitizedPlain += between + span.entry.tag;
+        const badgeStyle = TAG_BADGE_STYLES[span.type] || TAG_BADGE_STYLES.NAME;
+        sanitizedRichHtml +=
+          escapeHtml(between) +
+          `<span class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md border text-[11px] font-semibold ${badgeStyle}">${escapeHtml(span.entry.tag)}</span>`;
+        cursor = span.end;
+      });
+
+      const tail = text.slice(cursor);
+      sanitizedPlain += tail;
+      sanitizedRichHtml += escapeHtml(tail);
+
+      return {
+        sanitizedPlain,
+        sanitizedRichHtml,
+        entries
+      };
+    }
+
+    // =========================================================================
+    // RIGHT COLUMN UPDATER (LIVE SANITIZED PROMPT + ENCRYPTED VAULT)
+    // =========================================================================
+    function handleLiveInput(text) {
+      const displayEl = document.getElementById('sanitized-payload-display');
+      const vaultCountEl = document.getElementById('vault-count-pill');
+      const vaultListEl = document.getElementById('vault-mappings-list');
+
+      if (!text.trim()) {
+        currentPayloadPlain = '';
+        displayEl.innerHTML = `<span class="text-violet-200/45 font-sans italic">Type a prompt to preview sanitized output...</span>`;
+        vaultCountEl.textContent = '0 keys';
+        vaultListEl.innerHTML = `<p class="text-[11px] text-violet-200/45 text-center py-8">No encrypted mappings</p>`;
+        return;
+      }
+
+      const scan = analyzePrompt(text);
+      renderRightPanelProtected(scan);
+    }
+
+    function renderRightPanelProtected(scan) {
+      const displayEl = document.getElementById('sanitized-payload-display');
+      const vaultCountEl = document.getElementById('vault-count-pill');
+      const vaultListEl = document.getElementById('vault-mappings-list');
+
+      currentPayloadPlain = scan.sanitizedPlain;
+      displayEl.innerHTML = scan.sanitizedRichHtml;
+      vaultCountEl.textContent = `${scan.entries.length} key${scan.entries.length === 1 ? '' : 's'}`;
+
+      if (scan.entries.length === 0) {
+        vaultListEl.innerHTML = `<p class="text-[11px] text-violet-200/45 text-center py-8">No encrypted mappings</p>`;
+      } else {
+        vaultListEl.innerHTML = scan.entries.map(e => `
+          <div class="p-2.5 rounded-xl bg-[#0d0a1f]/75 border border-violet-200/15 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold text-white truncate">${escapeHtml(e.tag)}</span>
+              <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-violet-500/25 text-violet-200 shrink-0">${e.type}</span>
+            </div>
+            <div class="text-[10px] text-violet-200/65 truncate">
+              Original: <span class="text-violet-100">${escapeHtml(e.original)}</span>
+            </div>
+            <div class="font-mono text-[10px] text-violet-300/55 truncate" title="${e.ciphertext}">
+              ${e.ciphertext}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function copySanitizedPrompt() {
+      if (!currentPayloadPlain) {
+        showToast('Nothing to copy yet');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = currentPayloadPlain;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied sanitized prompt');
+    }
+
+    // =========================================================================
+    // MIDDLE COLUMN: PROMPT SUBMISSION & VAULT RE-HYDRATION
+    // =========================================================================
+    function submitPrompt(source) {
+      const inputEl = document.getElementById(source === 'hero' ? 'hero-prompt-input' : 'docked-prompt-input');
+      const rawText = inputEl.value.trim();
+      if (!rawText) return;
+
+      inputEl.value = '';
+
+      document.getElementById('hero-state').classList.add('hidden');
+      const threadEl = document.getElementById('chat-thread-state');
+      threadEl.classList.remove('hidden');
+      threadEl.classList.add('flex');
+
+      const scan = analyzePrompt(rawText);
+      renderRightPanelProtected(scan);
+
+      if (!activeSessionId) {
+        activeSessionId = 'sess-' + Date.now();
+        const title = rawText.split('\n')[0].slice(0, 26) + (rawText.length > 26 ? '...' : '');
+        sessionHistory.unshift({
+          id: activeSessionId,
+          title,
+          time: 'Just now',
+          messages: []
+        });
+      }
+
+      const msgItem = {
+        id: Date.now(),
+        rawText,
+        scan,
+        responseHtml: null
+      };
+      currentThread.push(msgItem);
+
+      const sess = sessionHistory.find(s => s.id === activeSessionId);
+      if (sess) sess.messages.push({ rawText });
+
+      renderHistoryList();
+      renderChatThread();
+
+      setTimeout(() => {
+        const llmReplyWithTags = buildSimulatedLLMReply(scan, rawText);
+        msgItem.responseHtml = hydrateReplyWithOriginalValues(llmReplyWithTags, scan.entries);
+        renderChatThread();
+      }, 420);
+    }
+
+    function buildSimulatedLLMReply(scan, rawText) {
+      const name = scan.entries.find(e => e.type === 'NAME');
+      const aadhaar = scan.entries.find(e => e.type === 'AADHAAR');
+      const pan = scan.entries.find(e => e.type === 'PAN');
+      const email = scan.entries.find(e => e.type === 'EMAIL');
+      const phone = scan.entries.find(e => e.type === 'PHONE');
+
+      if (aadhaar || pan) {
+        return `KYC & Compliance Summary:\n\nDear ${name ? name.tag : 'Applicant'},\nYour identity details (Aadhaar: ${aadhaar ? aadhaar.tag : 'Not provided'}, PAN: ${pan ? pan.tag : 'Not provided'}) have been verified securely. A confirmation notice will be sent to ${email ? email.tag : 'your registered email'}${phone ? ` and SMS to ${phone.tag}` : ''}.`;
+      }
+      if (scan.entries.length > 0) {
+        const primary = name || email || phone || scan.entries[0];
+        return `Processed via ShadowPrompt:\n\nRecord acknowledged for ${primary.tag}${email && primary !== email ? ` (${email.tag})` : ''}${phone && primary !== phone ? ` at ${phone.tag}` : ''}. All sensitive fields were masked before inference and restored locally from your encrypted vault.`;
+      }
+      return `Processed cleanly: "${rawText.slice(0, 80)}${rawText.length > 80 ? '...' : ''}"\n\nNo sensitive Indian PII entities were detected in this prompt.`;
+    }
+
+    function hydrateReplyWithOriginalValues(replyText, entries) {
+      let html = escapeHtml(replyText).replace(/\n/g, '<br>');
+      entries.forEach(entry => {
+        const rx = new RegExp(escapeRegex(escapeHtml(entry.tag)), 'g');
+        const tokenHtml = `<span tabindex="0" onclick="this.classList.toggle('show-tip')" class="restored-token">${escapeHtml(entry.original)}<span class="token-tip">Restored from Vault: ${escapeHtml(entry.tag)}</span></span>`;
+        html = html.replace(rx, tokenHtml);
+      });
+      return html;
+    }
+
+    function renderChatThread() {
+      const feed = document.getElementById('chat-messages-feed');
+      feed.innerHTML = currentThread.map(msg => `
+        <div class="space-y-3">
+          <!-- User Prompt Bubble -->
+          <div class="flex flex-col items-end">
+            <div onclick="inspectMessageInRightPanel(${msg.id})" title="Click to inspect in right panel"
+              class="cursor-pointer max-w-[88%] rounded-2xl rounded-tr-sm px-4 py-3 bg-gradient-to-br from-violet-600/40 to-indigo-600/25 border border-violet-200/35 hover:border-violet-200/60 text-xs sm:text-sm text-white whitespace-pre-wrap leading-relaxed shadow-[0_8px_24px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all">${escapeHtml(msg.rawText)}</div>
+          </div>
+
+          <!-- AI Response Bubble -->
+          <div class="flex flex-col items-start space-y-1.5">
+            <div class="max-w-[92%] glass-card rounded-2xl rounded-tl-sm px-4 py-3.5 text-xs sm:text-sm text-violet-50 leading-relaxed">
+              ${msg.responseHtml
+                ? msg.responseHtml
+                : `<span class="text-violet-200 text-xs font-mono animate-pulse">Processing request...</span>`}
+            </div>
+
+            ${msg.responseHtml ? `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-violet-500/20 border border-violet-300/30 text-violet-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Restored from Vault (${msg.scan.entries.length} token${msg.scan.entries.length === 1 ? '' : 's'})
+              </span>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function inspectMessageInRightPanel(msgId) {
+      const msg = currentThread.find(m => m.id === msgId);
+      if (!msg || !msg.scan) return;
+      renderRightPanelProtected(msg.scan);
+      openRightSidebar();
+    }
+
+    // =========================================================================
+    // LEFT COLUMN: HOME & DYNAMIC HISTORY MANAGEMENT
+    // =========================================================================
+    function goHome() {
+      activeSessionId = null;
+      currentThread = [];
+      currentPayloadPlain = '';
+      document.getElementById('chat-messages-feed').innerHTML = '';
+      document.getElementById('chat-thread-state').classList.add('hidden');
+      document.getElementById('chat-thread-state').classList.remove('flex');
+      document.getElementById('hero-state').classList.remove('hidden');
+      document.getElementById('hero-prompt-input').value = '';
+      handleLiveInput('');
+      renderHistoryList();
+      closeMobileDrawers();
+    }
+
+    function renderHistoryList() {
+      const listEl = document.getElementById('history-list');
+      if (sessionHistory.length === 0) {
+        listEl.innerHTML = `
+          <div class="px-3 py-6 text-center rounded-2xl border border-dashed border-violet-200/15 bg-white/[0.015]">
+            <p class="text-xs text-violet-200/45">No sessions yet</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sessionHistory.map(sess => {
+        const isActive = sess.id === activeSessionId;
+        const firstMsg = sess.messages[0];
+        const count = firstMsg ? analyzePrompt(firstMsg.rawText).entries.length : 0;
+
+        return `
+          <button onclick="loadHistorySession('${sess.id}')"
+            class="w-full text-left px-3 py-2.5 rounded-2xl transition-all border ${
+              isActive
+                ? 'bg-violet-500/25 border-violet-200/40 shadow-[0_4px_18px_rgba(139,92,246,0.35),inset_0_1px_0_rgba(255,255,255,0.3)]'
+                : 'bg-white/[0.02] hover:bg-white/[0.07] border-transparent hover:border-violet-200/20'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-semibold text-white truncate">${escapeHtml(sess.title)}</p>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-100 border border-violet-300/25 shrink-0">
+                ${count}
+              </span>
+            </div>
+            <p class="text-[10px] text-violet-200/55 mt-0.5">${escapeHtml(sess.time)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadHistorySession(sessId) {
+      const sess = sessionHistory.find(s => s.id === sessId);
+      if (!sess) return;
+
+      activeSessionId = sess.id;
+
+      document.getElementById('hero-state').classList.add('hidden');
+      const threadEl = document.getElementById('chat-thread-state');
+      threadEl.classList.remove('hidden');
+      threadEl.classList.add('flex');
+
+      currentThread = sess.messages.map((m, idx) => {
+        const scan = analyzePrompt(m.rawText);
+        const replyWithTags = buildSimulatedLLMReply(scan, m.rawText);
+        return {
+          id: Date.now() + idx,
+          rawText: m.rawText,
+          scan,
+          responseHtml: hydrateReplyWithOriginalValues(replyWithTags, scan.entries)
+        };
+      });
+
+      const lastMsg = currentThread[currentThread.length - 1];
+      if (lastMsg && lastMsg.scan) {
+        renderRightPanelProtected(lastMsg.scan);
+      }
+
+      renderHistoryList();
+      renderChatThread();
+      closeMobileDrawers();
+    }
+
+    // =========================================================================
+    // MOBILE DRAWERS & TOASTS
+    // =========================================================================
+    function openLeftSidebar() {
+      document.getElementById('left-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.remove('hidden');
+    }
+
+    function openRightSidebar() {
+      document.getElementById('right-sidebar').classList.remove('translate-x-full');
+      document.getElementById('mobile-backdrop').classList.remove('hidden');
+    }
+
+    function closeMobileDrawers() {
+      document.getElementById('left-sidebar').classList.add('-translate-x-full');
+      document.getElementById('right-sidebar').classList.add('translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-2xl bg-[#181233]/95 border border-violet-200/35 text-violet-100 shadow-[0_10px_30px_rgba(0,0,0,0.7)] backdrop-blur-md text-xs font-medium transition-all duration-300 translate-y-2 opacity-0';
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // Initialize History on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHistoryList();
+    });
+  </script>
+</body>
+</html>
